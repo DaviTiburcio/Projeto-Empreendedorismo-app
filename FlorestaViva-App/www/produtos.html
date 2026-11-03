@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Raízes</title>
+    <link rel="stylesheet" href="vendor/fonts/outfit/300.css">
+    <link rel="stylesheet" href="vendor/fonts/outfit/400.css">
+    <link rel="stylesheet" href="vendor/fonts/outfit/500.css">
+    <link rel="stylesheet" href="vendor/fonts/outfit/600.css">
+    <link rel="stylesheet" href="vendor/fonts/outfit/700.css">
+    <link rel="stylesheet" href="vendor/fonts/outfit/800.css">
+    <link rel="stylesheet" href="vendor/fonts/jetbrains-mono/400.css">
+    <link rel="stylesheet" href="vendor/fonts/jetbrains-mono/700.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pattern">
+    <nav class="navbar">
+        <a href="index.html" class="logo"><i class="fa-solid fa-leaf"></i> Floresta Viva</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Quem Somos</a></li>
+            <li><a href="produtos.html" class="ativo">Produtos</a></li>
+            <li><a href="Empresas Parceiras.html">Parceiros</a></li>
+            <li><a href="estufa.html" class="btn-nav"><i class="fa-solid fa-microchip"></i> Dashboard IoT</a></li>
+        </ul>
+    </nav>
+
+    <main class="container fade-up">
+        <div class="header-secao">
+            <h2>Cardápio Artesanal</h2>
+            <p>Clique no produto para ver detalhes técnicos e nutricionais.</p>
+        </div>
+        
+        <section class="grid-produtos">
+            <div class="produto-card" onclick="abrirModal('cupuacu')">
+                <div class="produto-img img-cupuacu">
+                    <span class="tag-origem"><i class="fa-solid fa-location-dot"></i> Ratanabá Amazônica</span>
+                </div>
+                <div class="produto-info">
+                    <h3>Brownie de Paçoca</h3>
+                    <p>Paçoca tudo</p>
+                    <div class="produto-footer">
+                        <span class="preco">R$ 8,00</span>
+                        <span class="ver-mais">Ver detalhes <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="produto-card" onclick="abrirModal('castanha')">
+                <div class="produto-img img-castanha">
+                    <span class="tag-origem"><i class="fa-solid fa-location-dot"></i> Bacia Amazônica</span>
+                </div>
+                <div class="produto-info">
+                    <h3>Brownie de Castanha</h3>
+                    <p>Castanha tudo</p>
+                    <div class="produto-footer">
+                        <span class="preco">R$ 9,00</span>
+                        <span class="ver-mais">Ver detalhes <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalProduto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="fechar-modal" onclick="fecharModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="modal-imagem" id="modalImg"></div>
+                <div class="modal-info-detalhada">
+                    <h3 id="modalTitulo">--</h3>
+                    <p class="origem-modal" id="modalOrigem">--</p>
+                    <p class="descricao-longa" id="modalDescricao">--</p>
+                    <div class="specs-tecnicas">
+                        <div class="spec"><i class="fa-solid fa-temperature-half"></i> <span>Cultivo Monitorado</span></div>
+                        <div class="spec"><i class="fa-solid fa-leaf"></i> <span>100% Orgânico</span></div>
+                    </div>
+                    <span class="preco-destaque" id="modalPreco">--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

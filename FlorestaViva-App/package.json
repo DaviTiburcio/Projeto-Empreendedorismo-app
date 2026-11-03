@@ -1,0 +1,64 @@
+{
+  "name": "floresta-viva-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativo offline Floresta Viva para Windows, Android e iOS, reaproveitando o site HTML/CSS/JS.",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "assets:vendor": "node scripts/copy-vendor-assets.mjs",
+    "desktop": "npm run assets:vendor && electron .",
+    "dist:windows": "npm run assets:vendor && electron-builder --win nsis",
+    "cap:add:android": "npm run assets:vendor && cap add android",
+    "cap:add:ios": "npm run assets:vendor && cap add ios",
+    "cap:sync": "npm run assets:vendor && cap sync",
+    "cap:open:android": "cap open android",
+    "cap:open:ios": "cap open ios",
+    "android:debug": "node scripts/build-android-debug.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.0",
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/outfit": "5.3.0",
+    "chart.js": "4.6.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/cli": "8.6.0",
+    "@capacitor/ios": "8.6.0",
+    "electron": "45.2.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "br.com.florestaviva.app",
+    "productName": "Floresta Viva",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Floresta Viva"
+    }
+  }
+}
