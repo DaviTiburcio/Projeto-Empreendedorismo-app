@@ -563,3 +563,380 @@ body.tema-claro::before { display: none; }
 .map-offline-placeholder h4 { margin: 0; color: #ecfdf5; }
 .map-offline-placeholder p { margin: 0; font-family: 'JetBrains Mono', monospace; }
 .map-offline-placeholder span { color: #94a3b8; font-size: 0.85rem; }
+
+
+/* ========================================================================
+   FLORESTA VIVA 1.0.3 — EXPERIÊNCIA MOBILE RESPONSIVA
+   Ajustes finais: navegação compacta, tipografia fluida, cards menores,
+   melhor uso da largura e controles amigáveis ao toque.
+   ======================================================================== */
+
+:root {
+    --mobile-gutter: 16px;
+    --mobile-radius: 16px;
+    --mobile-shadow: 0 12px 30px rgba(2, 6, 23, 0.10);
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Botão de menu é criado pelo JavaScript e só aparece em telas compactas. */
+.mobile-menu-toggle {
+    display: none;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(100, 116, 139, 0.22);
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #14532d;
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle:focus-visible,
+.nav-links a:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.55);
+    outline-offset: 3px;
+}
+
+/* Tablets: diminui o espaçamento do menu antes de entrar no modo hamburger. */
+@media (min-width: 901px) and (max-width: 1180px) {
+    .navbar { padding-left: 3%; padding-right: 3%; }
+    .logo { font-size: 1.45rem; }
+    .nav-links { gap: 1.1rem; }
+    .nav-links a { font-size: .92rem; }
+    .btn-nav, .btn-nav-light { padding: 8px 13px; }
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1100;
+        min-height: 62px;
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .navbar > .nav-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .navbar .logo {
+        min-width: 0;
+        font-size: clamp(1.08rem, 4.8vw, 1.35rem);
+        letter-spacing: -.45px;
+        gap: 7px;
+        line-height: 1.1;
+    }
+
+    .mobile-menu-toggle { display: inline-flex; }
+
+    .navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 7px);
+        left: 10px;
+        right: 10px;
+        z-index: 1200;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        max-height: min(72vh, 470px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 8px;
+        margin: 0;
+        list-style: none;
+        border: 1px solid rgba(148, 163, 184, .22);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .98);
+        box-shadow: 0 18px 42px rgba(15, 23, 42, .18);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .navbar.menu-aberto .nav-links { display: flex; }
+    .navbar .nav-links li { width: 100%; }
+    .navbar .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 42px;
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: .92rem;
+        line-height: 1.25;
+    }
+
+    .navbar .nav-links a.ativo { background: rgba(22, 163, 74, .09); }
+    .navbar .nav-links .btn-nav,
+    .navbar .nav-links .btn-nav-light,
+    .navbar .nav-links .btn-nav-cyber {
+        justify-content: flex-start;
+        min-height: 42px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        box-shadow: none;
+    }
+
+    .iot-nav-premium .mobile-menu-toggle {
+        background: rgba(16, 185, 129, .10);
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, .30);
+    }
+    .iot-nav-premium .nav-links {
+        background: rgba(5, 10, 21, .98);
+        border-color: rgba(255, 255, 255, .12);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, .45);
+    }
+    .iot-nav-premium .nav-links a { color: #e2e8f0; }
+    .iot-nav-premium .nav-links a.ativo { color: #6ee7b7; background: rgba(16, 185, 129, .10); }
+
+    /* Página inicial */
+    .hero {
+        height: auto;
+        min-height: min(78svh, 700px);
+        padding: 68px 0 58px;
+        background-position: center;
+    }
+    .hero-overlay { background: linear-gradient(180deg, rgba(6, 78, 59, .88), rgba(6, 78, 59, .62)); }
+    .hero-content { width: 100%; max-width: 620px; padding: 0 20px; }
+    .badge { font-size: .72rem; line-height: 1.45; padding: 6px 10px; margin-bottom: 15px; }
+    .hero-content h1 { font-size: clamp(2.05rem, 8.5vw, 3.15rem); line-height: 1.08; letter-spacing: -.8px; margin-bottom: 10px; }
+    .hero-content p { font-size: 1rem; line-height: 1.6; margin: 14px 0 20px; }
+    .hero-buttons { display: flex; flex-direction: column; align-items: stretch; gap: 9px; max-width: 330px; }
+    .btn { min-height: 44px; justify-content: center; padding: 10px 16px; border-radius: 11px; font-size: .94rem; }
+
+    /* Conteúdo e produtos */
+    .container { padding: 34px 15px 46px; }
+    .header-secao { margin-bottom: 24px; }
+    .header-secao h2 { font-size: clamp(1.7rem, 7vw, 2.35rem); line-height: 1.14; }
+    .header-secao p { font-size: .95rem; line-height: 1.5; margin-top: 8px; }
+    .grid-produtos { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+    .produto-card { border-radius: 17px; }
+    .produto-card:hover { transform: none; }
+    .produto-img { height: 178px; }
+    .produto-info { padding: 16px; }
+    .produto-info h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .produto-info p { font-size: .92rem; margin-bottom: 14px; }
+    .produto-footer { padding-top: 12px; }
+    .preco { font-size: 1.25rem; }
+    .ver-mais { font-size: .82rem; }
+
+    .modal-overlay { padding: 10px; align-items: center; overflow-y: auto; }
+    .modal-content { max-height: 92svh; overflow-y: auto; border-radius: 18px; }
+    .fechar-modal { top: 10px; right: 10px; width: 40px; height: 40px; font-size: 1.15rem; }
+    .modal-body { display: block; }
+    .modal-imagem { min-height: 165px; height: 165px; }
+    .modal-info-detalhada { padding: 17px; }
+    .modal-info-detalhada h3 { font-size: 1.55rem; padding-right: 34px; }
+    .origem-modal { margin-bottom: 10px; font-size: .9rem; }
+    .descricao-longa { font-size: .93rem; line-height: 1.55; margin-bottom: 14px; }
+    .specs-tecnicas { flex-wrap: wrap; gap: 7px; margin-bottom: 15px; }
+    .spec { padding: 7px 10px; font-size: .78rem; }
+    .preco-destaque { font-size: 2rem; }
+
+    /* Quem somos e parceiros */
+    .sobre-hero-light { padding: 54px 17px 65px; }
+    .sobre-hero-light h1 { font-size: clamp(1.95rem, 8vw, 2.65rem); line-height: 1.12; letter-spacing: -.7px; }
+    .sobre-hero-light p { font-size: .98rem; line-height: 1.6; }
+    .badge-verde { font-size: .72rem; padding: 6px 12px; margin-bottom: 16px; }
+    .custom-shape-divider-bottom svg { height: 42px; }
+    .sobre-main-container { padding-bottom: 35px; }
+    .grid-pilares { grid-template-columns: minmax(0, 1fr); gap: 13px; margin: 18px 15px 48px; }
+    .pilar-card { padding: 20px 17px; border-radius: 18px; }
+    .pilar-icone { width: 54px; height: 54px; font-size: 1.35rem; margin-bottom: 12px; }
+    .pilar-card h3 { font-size: 1.25rem; margin-bottom: 7px; }
+    .pilar-card p { font-size: .9rem; line-height: 1.55; }
+    .header-timeline, .header-equipe { margin: 0 15px 25px; }
+    .header-timeline h2, .header-equipe h2 { font-size: clamp(1.65rem, 7vw, 2.25rem); line-height: 1.15; }
+    .header-timeline p, .header-equipe p { font-size: .94rem; line-height: 1.5; }
+    .timeline-container { padding: 0 12px 0 0; margin: 0 12px; }
+    .timeline-container::after { left: 10px; width: 3px; }
+    .timeline-item, .timeline-item.direita { width: 100%; left: 0; padding: 8px 0 8px 30px; }
+    .timeline-dot { width: 17px; height: 17px; left: 3px !important; right: auto; top: 23px; border-width: 3px; }
+    .timeline-item.direita .timeline-dot { left: 3px; }
+    .timeline-content { padding: 15px; border-radius: 15px; }
+    .timeline-content h3 { font-size: 1.15rem; margin-bottom: 7px; }
+    .timeline-content p { font-size: .9rem; line-height: 1.55; }
+    .timeline-data { font-size: .69rem; letter-spacing: .5px; padding: 4px 9px; }
+    .timeline-item.esquerda .timeline-content::after,
+    .timeline-item.direita .timeline-content::after { display: none; }
+    .equipe-secao-light { margin: 48px 15px; }
+    .grid-equipe-light, .grid-equipe-light2 { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0; }
+    .membro-card-light { border-radius: 18px; }
+    .membro-header-bg { height: 82px; }
+    .membro-foto, .membro-foto2, .membro-foto3, .membro-foto4, .membro-foto5, .membro-foto6, .membro-foto7 {
+        width: 96px; height: 96px; margin: 35px auto 13px;
+    }
+    .membro-info { padding: 0 17px 18px; }
+    .membro-info h4 { font-size: 1.25rem; }
+    .membro-cargo { font-size: .7rem; letter-spacing: .55px; margin-bottom: 9px; }
+    .membro-bio { font-size: .9rem; line-height: 1.55; min-height: 0; margin-bottom: 14px; }
+    .redes-sociais { gap: 9px; }
+    .redes-sociais a { width: 39px; height: 39px; font-size: 1rem; }
+
+    /* Dashboard IoT: duas colunas compactas para os indicadores. */
+    .iot-main-wrapper { padding: 13px 12px 30px; }
+    .iot-control-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+        padding: 16px 14px;
+        margin-bottom: 14px;
+        border-radius: 17px;
+    }
+    .header-titles h1 { font-size: clamp(1.25rem, 5.6vw, 1.7rem); line-height: 1.15; letter-spacing: -.5px; margin-bottom: 6px; }
+    .header-titles p { font-size: .72rem; line-height: 1.45; }
+    .separator { margin: 0 3px; }
+    .header-actions { width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .btn-usb-connect { max-width: 100%; }
+    .btn-usb-connect .btn-inner { padding: 9px 12px; min-height: 40px; border-radius: 10px; font-size: .86rem; gap: 7px; }
+    .status-indicator { min-height: 34px; padding: 6px 9px; gap: 7px; font-size: .64rem; letter-spacing: -.2px; }
+    .status-indicator .status-dot { flex: 0 0 8px; width: 8px; height: 8px; }
+
+    .iot-bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .bento-section-title { grid-column: 1 / -1; gap: 8px; margin: 10px 0 0; }
+    .bento-section-title h3 { font-size: .75rem; line-height: 1.35; letter-spacing: .7px; }
+    .bento-section-title .title-line { min-width: 12px; }
+    .cyber-card { min-width: 0; min-height: 148px; padding: 12px; border-radius: 16px; transition: border-color .2s ease, box-shadow .2s ease; }
+    .cyber-card:hover { transform: none; }
+    .card-solo { grid-column: span 1; }
+    .card-ai { grid-column: 1 / -1; min-height: 168px; padding: 14px; }
+    .card-mapa, .card-terminal { grid-column: 1 / -1; grid-row: auto; min-height: 190px; }
+    .card-header { gap: 8px; margin-bottom: 12px; align-items: center; }
+    .icon-wrapper { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; font-size: 1.08rem; }
+    .card-label { display: block; font-size: .69rem; line-height: 1.25; letter-spacing: .35px; overflow-wrap: anywhere; }
+    .card-body { min-width: 0; }
+    .sensor-value { font-size: clamp(1.55rem, 7.8vw, 2.15rem); line-height: 1.05; overflow-wrap: anywhere; }
+    .sensor-value span { font-size: .73rem; margin-left: 2px; }
+    .massive-value { font-size: clamp(1.75rem, 8vw, 2.35rem); }
+    .live-indicator { margin-top: 10px; font-size: .62rem; gap: 5px; }
+    .live-indicator .dot { width: 5px; height: 5px; }
+    .ph-simulado-label { font-size: .59rem; letter-spacing: .45px; }
+
+    .ai-header { gap: 10px; margin-bottom: 10px; }
+    .ai-title-group { min-width: 0; }
+    .text-neon { font-size: .72rem; letter-spacing: .75px; }
+    .ai-status { font-size: .66rem; line-height: 1.35; }
+    .ai-body { align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ai-name { font-size: clamp(2.2rem, 11vw, 3rem); letter-spacing: -1px; }
+    .btn-ai-action { min-height: 39px; padding: 8px 10px; border-radius: 10px; gap: 6px; font-size: .75rem; }
+
+    .mapa-header-cyber { padding: 11px 12px; gap: 8px; }
+    .mapa-title { gap: 9px; min-width: 0; }
+    .mapa-title i { font-size: 1.3rem; flex: 0 0 auto; }
+    .mapa-title h4 { font-size: .88rem; line-height: 1.25; }
+    .mapa-title p { font-size: .65rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .expand-btn-cyber { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; }
+    .map-frame-wrapper { min-height: 145px; }
+    .map-offline-placeholder { min-height: 145px; padding: 13px; gap: 6px; }
+    .map-offline-placeholder > i { font-size: 1.45rem; }
+    .map-offline-placeholder h4 { font-size: .9rem; }
+    .map-offline-placeholder p { font-size: .7rem; overflow-wrap: anywhere; }
+    .map-offline-placeholder span { font-size: .72rem; line-height: 1.4; }
+    .terminal-header { padding: 10px 12px; font-size: .7rem; }
+    .terminal-dots span { width: 7px; height: 7px; margin-left: 3px; }
+    .terminal-body { padding: 11px; max-height: 175px; font-size: .68rem; line-height: 1.5; }
+    .log-line { margin-bottom: 5px; overflow-wrap: anywhere; }
+
+    /* Modais de leitura e assistente */
+    .modal-sensor-content { width: 100%; max-width: 100%; padding: 14px; border-radius: 17px; }
+    .cyber-close { width: 36px; height: 36px; top: 9px; right: 9px; font-size: 1rem; }
+    .cyber-header-flex { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 40px 12px 0; margin-bottom: 12px; }
+    .cyber-header-flex h3 { font-size: 1.25rem; line-height: 1.2; }
+    .texto-historico { font-size: .72rem; }
+    .cyber-display-box { text-align: left; padding: 10px 12px; border-radius: 12px; }
+    .cyber-display-box .label { font-size: .66rem; }
+    .cyber-display-box .value { font-size: 1.7rem; }
+    .cyber-chart-box { height: 220px; }
+
+    .modal-fullscreen-ia { padding: 7px; align-items: stretch; }
+    .cyber-glass-heavy { width: 100%; height: calc(100svh - 14px); min-height: 0; max-width: none; grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+    .ia-sidebar { display: none; }
+    .ia-main-interface { min-height: 0; }
+    .ia-header { min-height: 60px; padding: 10px 54px 10px 12px; }
+    .ia-title-box { gap: 9px; }
+    .ia-title-box h3 { font-size: .95rem; }
+    .ia-title-box p { font-size: .65rem; }
+    .ia-header .cyber-close { top: 10px; right: 10px; }
+    .ia-chat-window { padding: 12px 10px; gap: 10px; }
+    .ia-msg { gap: 7px; max-width: 100%; }
+    .cyber-avatar { width: 31px; height: 31px; border-radius: 9px; font-size: .95rem; }
+    .cyber-msg { padding: 10px 11px; border-radius: 14px; font-size: .84rem; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+    .cyber-msg h4 { font-size: .68rem; margin-bottom: 5px; }
+    .ia-footer { padding: 9px; gap: 7px; }
+    .ia-btn-icon { width: 39px; height: 39px; border-radius: 10px; font-size: .95rem; }
+    .cyber-input { min-width: 0; padding: 8px 10px; border-radius: 11px; }
+    #iaInputText { font-size: 16px; min-height: 22px; }
+    .cyber-btn-send { flex: 0 0 auto; height: 39px; padding: 0 10px; border-radius: 10px; gap: 6px; font-size: .78rem; }
+}
+
+@media (max-width: 390px) {
+    :root { --mobile-gutter: 13px; }
+    .navbar { padding-left: 11px; padding-right: 11px; }
+    .navbar .logo { font-size: 1.03rem; }
+    .mobile-menu-toggle { flex-basis: 39px; width: 39px; height: 39px; }
+    .iot-main-wrapper { padding-left: 9px; padding-right: 9px; }
+    .iot-bento-grid { gap: 8px; }
+    .cyber-card { padding: 10px; min-height: 140px; }
+    .card-label { font-size: .64rem; }
+    .sensor-value { font-size: 1.55rem; }
+    .massive-value { font-size: 1.75rem; }
+    .btn-ai-action { font-size: .69rem; padding-left: 8px; padding-right: 8px; }
+    .status-indicator { font-size: .59rem; }
+}
+
+/* Em celulares deitados, permite rolar o conteúdo sem prender os modais. */
+@media (max-width: 900px) and (orientation: landscape) {
+    .hero { min-height: 560px; }
+    .modal-fullscreen-ia { overflow-y: auto; }
+    .cyber-glass-heavy { min-height: 420px; height: auto; }
+    .ia-chat-window { min-height: 180px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

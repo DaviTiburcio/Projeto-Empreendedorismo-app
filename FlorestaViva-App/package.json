@@ -1,6 +1,6 @@
 {
   "name": "floresta-viva-app",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "private": true,
   "description": "Aplicativo offline Floresta Viva para Windows, Android e iOS, reaproveitando o site HTML/CSS/JS.",
   "main": "desktop/main.cjs",
@@ -8,9 +8,9 @@
     "assets:vendor": "node scripts/copy-vendor-assets.mjs",
     "desktop": "npm run assets:vendor && electron .",
     "dist:windows": "npm run assets:vendor && electron-builder --win nsis",
-    "cap:add:android": "npm run assets:vendor && cap add android",
-    "cap:add:ios": "npm run assets:vendor && cap add ios",
-    "cap:sync": "npm run assets:vendor && cap sync",
+    "cap:add:android": "npm run assets:vendor && cap add android && node scripts/configure-android-network.mjs",
+    "cap:add:ios": "npm run assets:vendor && cap add ios && node scripts/configure-ios-network.mjs",
+    "cap:sync": "npm run assets:vendor && cap sync && node scripts/configure-native-network.mjs",
     "cap:open:android": "cap open android",
     "cap:open:ios": "cap open ios",
     "android:debug": "node scripts/build-android-debug.mjs"

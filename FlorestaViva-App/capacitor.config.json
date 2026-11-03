@@ -2,5 +2,8 @@
   "appId": "br.com.florestaviva.app",
   "appName": "Floresta Viva",
   "webDir": "www",
-  "backgroundColor": "#071b18"
+  "backgroundColor": "#071b18",
+  "android": {
+    "allowMixedContent": true
+  }
 }

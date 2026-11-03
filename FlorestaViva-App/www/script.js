@@ -1,28 +1,69 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const activePage = window.location.pathname.split("/").pop();
+    const activePage = decodeURIComponent(window.location.pathname.split("/").pop() || "index.html");
     const navLinks = document.querySelectorAll('.nav-links a');
 
     navLinks.forEach(link => {
-        if (
-            link.getAttribute('href') === activePage ||
-            (activePage === '' && link.getAttribute('href') === 'index.html')
-        ) {
+        const href = decodeURIComponent((link.getAttribute('href') || '').split('#')[0]);
+        if (href === activePage || (activePage === '' && href === 'index.html')) {
             link.classList.add('ativo');
+            link.setAttribute('aria-current', 'page');
         }
     });
 
-    const elementsToReveal = document.querySelectorAll('.secao-revelar');
+    // Menu compacto para celular: os links ficam dentro de um painel recolhível.
+    document.querySelectorAll('.navbar').forEach(navbar => {
+        const links = navbar.querySelector('.nav-links');
+        const logo = navbar.querySelector('.logo');
+        if (!links || navbar.querySelector('.mobile-menu-toggle')) return;
 
-    const intersectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('ativa');
-                intersectionObserver.unobserve(entry.target);
-            }
+        const menuButton = document.createElement('button');
+        menuButton.type = 'button';
+        menuButton.className = 'mobile-menu-toggle';
+        menuButton.setAttribute('aria-label', 'Abrir menu de navegação');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        if (logo && logo.parentElement) {
+            logo.insertAdjacentElement('afterend', menuButton);
+        } else {
+            navbar.insertBefore(menuButton, links);
+        }
+
+        const fecharMenu = () => {
+            navbar.classList.remove('menu-aberto');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Abrir menu de navegação');
+            menuButton.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        };
+
+        menuButton.addEventListener('click', () => {
+            const aberto = navbar.classList.toggle('menu-aberto');
+            menuButton.setAttribute('aria-expanded', String(aberto));
+            menuButton.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+            menuButton.innerHTML = aberto
+                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
         });
-    }, { threshold: 0.1 });
 
-    elementsToReveal.forEach(el => intersectionObserver.observe(el));
+        links.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') fecharMenu();
+        });
+    });
+
+    const elementsToReveal = document.querySelectorAll('.secao-revelar');
+    if ('IntersectionObserver' in window) {
+        const intersectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('ativa');
+                    intersectionObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        elementsToReveal.forEach(el => intersectionObserver.observe(el));
+    } else {
+        elementsToReveal.forEach(el => el.classList.add('ativa'));
+    }
 });
 
 
@@ -511,16 +552,20 @@ const btnConectarUSB =
     );
 
 
-// IP do ESP32
-const ESP32_IP =
-    "192.168.4.1";
+// Endereço fixo do ponto de acesso criado pelo ESP32.
+// O ESP32 usa WiFi.softAP() com o IP padrão 192.168.4.1.
+const ESP32_BASE_URL = "http://192.168.4.1";
+const ESP32_SENSOR_URL = `${ESP32_BASE_URL}/api/sensor`;
+const ESP32_TIMEOUT_MS = 4500;
+const ESP32_INTERVALO_MS = 2000;
 
-
-// Atualização automática
+// Controle do monitoramento e prevenção de requisições sobrepostas.
 let intervaloSensor = null;
+let requisicaoESP32EmAndamento = false;
+let ultimaFalhaESP32Registrada = 0;
+let ultimoEstadoESP32 = null;
 
-
-// Última telemetria
+// Última telemetria recebida.
 let ultimaTelemetriaESP32 = null;
 
 
@@ -762,186 +807,142 @@ function adicionarLogTerminal(
 
 async function buscarDadosESP32() {
 
-    try {
-
-        const resposta =
-            await fetch(
-                `http://${ESP32_IP}/api/sensor`,
-                {
-                    method: "GET",
-                    cache: "no-store"
-                }
-            );
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                `HTTP ${resposta.status}`
-            );
-        }
-
-
-        const dados =
-            await resposta.json();
-
-
-        console.log(
-            "Dados recebidos do ESP32:",
-            dados
-        );
-
-
-        // Guarda os dados reais
-        // e adiciona o pH simulado.
-        ultimaTelemetriaESP32 = {
-
-            ...dados,
-
-            phSimulado:
-                Number(
-                    phSimulado.toFixed(2)
-                ),
-
-            phSimuladoStatus:
-                "SIMULADO - não medido por sensor físico"
-        };
-
-
-        // ==================================================
-        // TEMPERATURA DO SOLO
-        // ==================================================
-
-        if (
-            dados.tempSolo !== undefined &&
-            !isNaN(
-                Number(
-                    dados.tempSolo
-                )
-            )
-        ) {
-
-            atualizarUI(
-                'tempSolo',
-                Number(
-                    dados.tempSolo
-                ).toFixed(1),
-                '°C'
-            );
-        }
-
-
-        // ==================================================
-        // UMIDADE DO SOLO
-        // ==================================================
-
-        if (
-            dados.umiSoloRaw !== undefined &&
-            !isNaN(
-                Number(
-                    dados.umiSoloRaw
-                )
-            )
-        ) {
-
-            atualizarUI(
-                'umiSoloRaw',
-                Number(
-                    dados.umiSoloRaw
-                ).toFixed(1),
-                '%'
-            );
-        }
-
-
-        // ==================================================
-        // CONDUTIVIDADE ELÉTRICA
-        // ==================================================
-
-        if (
-            dados.ecRaw !== undefined &&
-            !isNaN(
-                Number(
-                    dados.ecRaw
-                )
-            )
-        ) {
-
-            atualizarUI(
-                'ecRaw',
-                Number(
-                    dados.ecRaw
-                ),
-                'µS/cm'
-            );
-        }
-
-
-        // ==================================================
-        // PH SIMULADO
-        // ==================================================
-
-        atualizarUI(
-            'phSimulado',
-            phSimulado.toFixed(2),
-            'pH'
-        );
-
-
-        // ==================================================
-        // STATUS
-        // ==================================================
-
-        if (
-            dados.sensorOnline
-        ) {
-
-            atualizarStatus(
-                true,
-                "ESP32 Conectado"
-            );
-
-        } else {
-
-            atualizarStatus(
-                false,
-                "Sensor Offline"
-            );
-        }
-
-
-        // ==================================================
-        // TERMINAL
-        // ==================================================
-
-        adicionarLogTerminal(
-            JSON.stringify(
-                ultimaTelemetriaESP32
-            )
-        );
-
-
-        return true;
-
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao comunicar com ESP32:",
-            erro
-        );
-
-
-        atualizarStatus(
-            false,
-            "ESP32 Desconectado"
-        );
-
-
+    // Evita duas requisições simultâneas quando a rede está lenta.
+    if (requisicaoESP32EmAndamento) {
         return false;
     }
-}
 
+    requisicaoESP32EmAndamento = true;
+    const controlador = new AbortController();
+    const timeout = setTimeout(
+        () => controlador.abort(),
+        ESP32_TIMEOUT_MS
+    );
+
+    try {
+        const resposta = await fetch(ESP32_SENSOR_URL, {
+            method: "GET",
+            mode: "cors",
+            cache: "no-store",
+            credentials: "omit",
+            headers: { "Accept": "application/json" },
+            signal: controlador.signal
+        });
+
+        if (!resposta.ok) {
+            throw new Error(`HTTP ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+        const camposObrigatorios = [
+            "tempSolo",
+            "umiSoloRaw",
+            "ecRaw",
+            "sensorOnline"
+        ];
+
+        if (
+            !dados ||
+            typeof dados !== "object" ||
+            !camposObrigatorios.every(campo => campo in dados)
+        ) {
+            throw new Error("Resposta da API do ESP32 está incompleta.");
+        }
+
+        console.log("Dados recebidos do ESP32:", dados);
+
+        if (
+            Number.isFinite(Number(dados.tempSolo)) &&
+            Number.isFinite(Number(dados.ecRaw))
+        ) {
+            atualizarPeloComportamentoDosSensores(
+                Number(dados.tempSolo),
+                Number(dados.ecRaw)
+            );
+        }
+
+        ultimaTelemetriaESP32 = {
+            ...dados,
+            phSimulado: Number(phSimulado.toFixed(2)),
+            phSimuladoStatus: "SIMULADO - não medido por sensor físico"
+        };
+
+        // Temperatura do solo.
+        if (Number.isFinite(Number(dados.tempSolo))) {
+            atualizarUI(
+                "tempSolo",
+                Number(dados.tempSolo).toFixed(1),
+                "°C"
+            );
+        }
+
+        // Umidade do solo.
+        if (Number.isFinite(Number(dados.umiSoloRaw))) {
+            atualizarUI(
+                "umiSoloRaw",
+                Number(dados.umiSoloRaw).toFixed(1),
+                "%"
+            );
+        }
+
+        // Condutividade elétrica.
+        if (Number.isFinite(Number(dados.ecRaw))) {
+            atualizarUI(
+                "ecRaw",
+                Number(dados.ecRaw),
+                "µS/cm"
+            );
+        }
+
+        atualizarUI(
+            "phSimulado",
+            phSimulado.toFixed(2),
+            "pH"
+        );
+
+        const sensorEstaOnline = dados.sensorOnline === true;
+        atualizarStatus(
+            sensorEstaOnline,
+            sensorEstaOnline ? "ESP32 Conectado" : "ESP32 conectado — sensor offline"
+        );
+
+        if (ultimoEstadoESP32 !== "online") {
+            adicionarLogTerminal(
+                "Comunicação com o ESP32 estabelecida. Recebendo telemetria.",
+                "system"
+            );
+        }
+        ultimoEstadoESP32 = "online";
+
+        adicionarLogTerminal(JSON.stringify(ultimaTelemetriaESP32));
+        return true;
+
+    } catch (erro) {
+        console.error("Erro ao comunicar com ESP32:", erro);
+        atualizarStatus(false, "ESP32 Desconectado");
+
+        // Registra a orientação no terminal no máximo a cada 10 segundos.
+        const agora = Date.now();
+        if (ultimoEstadoESP32 !== "offline" || agora - ultimaFalhaESP32Registrada >= 10000) {
+            const detalhe = erro && erro.name === "AbortError"
+                ? "Tempo de conexão esgotado."
+                : (erro && erro.message ? erro.message : "Falha de rede.");
+
+            adicionarLogTerminal(
+                `${detalhe} Conecte o dispositivo ao Wi-Fi FLORESTA-VIVA e mantenha a conexão mesmo sem internet.`,
+                "system"
+            );
+            ultimoEstadoESP32 = "offline";
+            ultimaFalhaESP32Registrada = agora;
+        }
+
+        return false;
+
+    } finally {
+        clearTimeout(timeout);
+        requisicaoESP32EmAndamento = false;
+    }
+}
 
 // ==========================================================
 // INICIA MONITORAMENTO
@@ -957,7 +958,11 @@ function iniciarMonitoramentoESP32() {
 
 
     adicionarLogTerminal(
-        "Iniciando comunicação Wi-Fi com ESP32...",
+        "Iniciando comunicação com http://192.168.4.1/api/sensor...",
+        "system"
+    );
+    adicionarLogTerminal(
+        "Antes de conectar: entre no Wi-Fi FLORESTA-VIVA (senha: Floresta123). Se o celular avisar que a rede não tem internet, escolha permanecer conectado.",
         "system"
     );
 
@@ -977,7 +982,7 @@ function iniciarMonitoramentoESP32() {
     intervaloSensor =
         setInterval(
             buscarDadosESP32,
-            2000
+            ESP32_INTERVALO_MS
         );
 
 
@@ -995,7 +1000,10 @@ if (
 
     btnConectarUSB.addEventListener(
         'click',
-        iniciarMonitoramentoESP32
+        () => {
+            iniciarMonitoramentoESP32();
+            buscarDadosESP32();
+        }
     );
 }
 
@@ -1007,20 +1015,17 @@ if (
 window.addEventListener(
     "load",
     () => {
+        // Só inicia a telemetria na página do painel da estufa.
+        if (!statusElEstufa) {
+            return;
+        }
 
-        // Enquanto o ESP32 não enviar dados,
-        // o pH permanece oculto como os outros sensores.
-        atualizarUI(
-            "phSimulado",
-            "--",
-            "pH"
-        );
+        atualizarUI("phSimulado", "--", "pH");
 
         setTimeout(
             iniciarMonitoramentoESP32,
             500
         );
-
     }
 );
 
