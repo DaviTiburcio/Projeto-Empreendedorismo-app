@@ -1,0 +1,92 @@
+
+name: Build Floresta Viva installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versão do aplicativo
+        required: true
+        default: '1.0.1'
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: FlorestaViva-App
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install
+
+      - run: npm run dist:windows
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: FlorestaViva-App/dist/*.exe
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FlorestaViva-App
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - run: npm install
+
+      - run: npm run cap:add:android
+
+      - run: npm run android:debug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: FlorestaViva-App/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  release:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+          path: release-assets
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
+          name: Floresta Viva
+          generate_release_notes: true
+          files: release-assets/*
