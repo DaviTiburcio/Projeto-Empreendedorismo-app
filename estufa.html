@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Floresta Viva - Central de Comando IoT
+    </title>
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body class="iot-dashboard-body">
+
+
+    <!-- ======================================================
+         FUNDO
+         ====================================================== -->
+
+    <div class="iot-bg-glow"></div>
+
+    <div class="iot-grid-overlay"></div>
+
+
+    <!-- ======================================================
+         NAVEGAÇÃO
+         ====================================================== -->
+
+    <nav class="navbar iot-nav-premium">
+
+        <a
+            href="index.html"
+            class="logo glow-text"
+        >
+            <i class="fa-solid fa-leaf"></i>
+            Floresta Viva
+        </a>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Início
+                </a>
+            </li>
+
+            <li>
+                <a href="sobre.html">
+                    Quem Somos
+                </a>
+            </li>
+
+            <li>
+                <a href="produtos.html">
+                    Produtos
+                </a>
+            </li>
+
+            <li>
+                <a href="Empresas Parceiras.html">
+                    Parceiros
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="estufa.html"
+                    class="ativo btn-nav-cyber"
+                >
+                    <i
+                        class="fa-solid fa-satellite-dish pulse-icon"
+                    ></i>
+
+                    Link Ativo
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ======================================================
+         CONTEÚDO PRINCIPAL
+         ====================================================== -->
+
+    <main class="iot-main-wrapper fade-up">
+
+
+        <!-- ==================================================
+             CABEÇALHO
+             ================================================== -->
+
+        <header class="iot-control-header cyber-glass">
+
+            <div class="header-titles">
+
+                <h1
+                    class="glitch-text"
+                    data-text="Central de Telemetria Avançada"
+                >
+                    Central de Telemetria Avançada
+                </h1>
+
+
+                <p>
+                    Monitoramento Modbus RS485
+                    <span class="separator">|</span>
+                    Conexão Wi-Fi com ESP32
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    id="btnConectarUSB"
+                    class="btn-usb-connect"
+                >
+
+                    <div class="btn-inner">
+
+                        <i class="fa-solid fa-wifi"></i>
+
+                        <span>
+                            Conectar ao ESP32
+                        </span>
+
+                    </div>
+
+
+                    <div class="btn-glow"></div>
+
+                </button>
+
+
+                <div
+                    id="statusConexao"
+                    class="status-indicator offline"
+                >
+
+                    <div class="status-dot"></div>
+
+                    <span class="status-text">
+                        Sistema Desconectado
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             GRID DOS SENSORES
+             ================================================== -->
+
+        <div class="iot-bento-grid">
+
+
+            <!-- =================================================
+                 S.A.P.O
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-ai glow-border-green"
+                onclick="abrirModalIA()"
+            >
+
+                <div class="ai-circuit-bg"></div>
+
+
+                <div class="card-header ai-header">
+
+                    <div
+                        class="icon-wrapper neon-green pulse"
+                    >
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+
+                    <div class="ai-title-group">
+
+                        <span
+                            class="card-label text-neon"
+                        >
+                            Analista GPT-OSS 20B
+                        </span>
+
+
+                        <span class="ai-status">
+                            Motor Cognitivo Online
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body ai-body">
+
+                    <h2 class="ai-name">
+                        S.A.P.O
+                    </h2>
+
+
+                    <button
+                        class="btn-ai-action"
+                    >
+                        Solicitar Relatório
+
+                        <i
+                            class="fa-solid fa-arrow-right"
+                        ></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TÍTULO DOS SENSORES
+                 ================================================= -->
+
+            <div class="bento-section-title">
+
+                <h3>
+
+                    <i
+                        class="fa-solid fa-layer-group"
+                    ></i>
+
+                    Análise de Substrato
+                    (Sensor RS485)
+
+                </h3>
+
+
+                <div class="title-line"></div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TEMPERATURA DO SOLO
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-solo"
+                onclick="abrirModalSensor(
+                    'tempSolo',
+                    'Temperatura do Solo',
+                    '°C',
+                    '#F59E0B'
+                )"
+            >
+
+                <div
+                    class="card-bg-gradient bg-orange"
+                ></div>
+
+
+                <div class="card-header">
+
+                    <div
+                        class="icon-wrapper orange"
+                    >
+                        <i
+                            class="fa-solid fa-fire-flame-simple"
+                        ></i>
+                    </div>
+
+
+                    <span class="card-label">
+                        Temperatura Solo
+                    </span>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <p
+                        class="sensor-value"
+                        id="tempSolo"
+                    >
+                        --
+                        <span>°C</span>
+                    </p>
+
+
+                    <div class="live-indicator">
+
+                        <div class="dot orange"></div>
+
+                        Lendo
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 UMIDADE DO SOLO
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-solo highlight-card"
+                onclick="abrirModalSensor(
+                    'umiSoloRaw',
+                    'Umidade do Solo',
+                    '%',
+                    '#10B981'
+                )"
+            >
+
+                <div
+                    class="card-bg-gradient bg-green"
+                ></div>
+
+
+                <div class="card-header">
+
+                    <div
+                        class="icon-wrapper green"
+                    >
+                        <i
+                            class="fa-solid fa-seedling"
+                        ></i>
+                    </div>
+
+
+                    <span class="card-label">
+                        Umidade Solo
+                    </span>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <p
+                        class="sensor-value massive-value"
+                        id="umiSoloRaw"
+                    >
+                        --
+                        <span>%</span>
+                    </p>
+
+
+                    <div class="live-indicator">
+
+                        <div class="dot green"></div>
+
+                        Lendo
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 CONDUTIVIDADE ELÉTRICA
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-solo"
+                onclick="abrirModalSensor(
+                    'ecRaw',
+                    'Condutividade Elétrica',
+                    'µS/cm',
+                    '#8B5CF6'
+                )"
+            >
+
+                <div
+                    class="card-bg-gradient bg-purple"
+                ></div>
+
+
+                <div class="card-header">
+
+                    <div
+                        class="icon-wrapper purple"
+                    >
+                        <i
+                            class="fa-solid fa-bolt"
+                        ></i>
+                    </div>
+
+
+                    <span class="card-label">
+                        Condutividade (EC)
+                    </span>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <p
+                        class="sensor-value"
+                        id="ecRaw"
+                    >
+                        --
+                        <span>µS/cm</span>
+                    </p>
+
+
+                    <div class="live-indicator">
+
+                        <div class="dot purple"></div>
+
+                        Lendo
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 PH SIMULADO
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-solo card-ph-simulado"
+                onclick="abrirModalSensor(
+                    'phSimulado',
+                    'pH do Solo (Simulado)',
+                    'pH',
+                    '#3B82F6'
+                )"
+            >
+
+                <div
+                    class="card-bg-gradient bg-blue"
+                ></div>
+
+
+                <div class="card-header">
+
+                    <div
+                        class="icon-wrapper blue"
+                    >
+                        <i
+                            class="fa-solid fa-flask"
+                        ></i>
+                    </div>
+
+
+                    <div>
+
+                        <span class="card-label">
+                            pH do Solo
+                        </span>
+
+
+                        <span class="ph-simulado-label">
+                            Valor simulado
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <p
+                        class="sensor-value"
+                        id="phSimulado"
+                    >
+                        6.50
+                        <span>pH</span>
+                    </p>
+
+
+                    <div class="live-indicator">
+
+                        <div class="dot blue"></div>
+
+                        Lendo.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MAPA
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-mapa"
+                onclick="abrirModalMapa()"
+            >
+
+                <div class="mapa-header-cyber">
+
+                    <div class="mapa-title">
+
+                        <i
+                            class="fa-solid fa-map-crosshairs text-cyan"
+                        ></i>
+
+
+                        <div>
+
+                            <h4>
+                                Geolocalização do Protótipo
+                            </h4>
+
+
+                            <p>
+                                Sinal de Satélite Travado
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="expand-btn-cyber">
+
+                        <i
+                            class="fa-solid fa-expand"
+                        ></i>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="map-frame-wrapper trava-clique"
+                >
+
+                    <div class="map-scanline"></div>
+
+
+                    <iframe
+                        src="https://maps.google.com/maps?q=-3.4653,-62.2159&t=k&z=6&output=embed"
+                        frameborder="0"
+                        scrolling="no"
+                    ></iframe>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TERMINAL
+                 ================================================= -->
+
+            <div
+                class="bento-box cyber-card card-terminal"
+            >
+
+                <div class="terminal-header">
+
+                    <span>
+
+                        <i
+                            class="fa-solid fa-terminal"
+                        ></i>
+
+                        Data Stream Terminal
+
+                    </span>
+
+
+                    <div class="terminal-dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="terminal-body"
+                    id="usbTerminalLog"
+                >
+
+                    <div class="log-line system">
+
+                        Iniciando sistema
+                        Floresta Viva OS v2.0...
+
+                    </div>
+
+
+                    <div class="log-line system">
+
+                        Aguardando comunicação Wi-Fi
+                        com o ESP32...
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- ======================================================
+         MODAL MAPA
+         ====================================================== -->
+
+    <div
+        id="modalMapa"
+        class="modal-overlay"
+    >
+
+        <div
+            class="modal-content modal-mapa-content cyber-modal"
+        >
+
+            <button
+                class="fechar-modal cyber-close"
+                onclick="fecharModalMapa()"
+            >
+
+                <i
+                    class="fa-solid fa-xmark"
+                ></i>
+
+            </button>
+
+
+            <div class="modal-body-mapa">
+
+                <div class="map-scanline"></div>
+
+
+                <iframe
+                    src="https://maps.google.com/maps?q=-3.4653,-62.2159&t=k&z=6&output=embed"
+                    frameborder="0"
+                    scrolling="no"
+                ></iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         MODAL DOS SENSORES
+         ====================================================== -->
+
+    <div
+        id="modalSensor"
+        class="modal-overlay"
+    >
+
+        <div
+            class="modal-content modal-sensor-content cyber-modal"
+        >
+
+            <button
+                class="fechar-modal cyber-close"
+                onclick="fecharModalSensor()"
+            >
+
+                <i
+                    class="fa-solid fa-xmark"
+                ></i>
+
+            </button>
+
+
+            <div class="modal-body-sensor">
+
+                <div
+                    class="sensor-modal-header cyber-header-flex"
+                >
+
+                    <div>
+
+                        <h3
+                            id="modalSensorTitulo"
+                            class="glow-text"
+                        >
+                            --
+                        </h3>
+
+
+                        <p
+                            class="texto-historico text-cyan"
+                        >
+
+                            <i
+                                class="fa-solid fa-chart-line"
+                            ></i>
+
+                            Análise de Variação Temporal
+
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="sensor-modal-atual cyber-display-box"
+                    >
+
+                        <span class="label">
+
+                            Leitura em Tempo Real
+
+                        </span>
+
+
+                        <p
+                            id="modalSensorValor"
+                            class="value"
+                        >
+                            --
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="grafico-container cyber-chart-box"
+                >
+
+                    <canvas
+                        id="graficoCanvas"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         MODAL S.A.P.O
+         ====================================================== -->
+
+    <div
+        id="modalIA"
+        class="modal-fullscreen-ia"
+    >
+
+        <div
+            class="ia-grid-layout cyber-glass-heavy"
+        >
+
+
+            <aside class="ia-sidebar">
+
+                <div class="ia-brand">
+
+                    <i
+                        class="fa-solid fa-microchip text-neon-green glow-icon"
+                    ></i>
+
+
+                    <h2>
+
+                        S.A.P.O
+
+                        <span>
+                            Sistema de Avaliação de Perfil Orgânico
+                        </span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="ia-status-box">
+
+                    <div class="status-item">
+
+                        <span class="status-label">
+                            LLM Engine
+                        </span>
+
+
+                        <span
+                            class="status-value text-neon-green"
+                        >
+                            GPT-OSS 20B
+                        </span>
+
+                    </div>
+
+
+                    <div class="status-item">
+
+                        <span class="status-label">
+                            Conexão Groq
+                        </span>
+
+
+                        <span
+                            class="status-value text-cyan"
+                        >
+                            Estável 12ms
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <main class="ia-main-interface">
+
+
+                <header class="ia-header">
+
+                    <div class="ia-title-box">
+
+                        <div class="ia-pulse-ring"></div>
+
+
+                        <div>
+
+                            <h3>
+                                Interface Cognitiva
+                            </h3>
+
+
+                            <p>
+                                Criptografia End-to-End
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="fechar-ia cyber-close"
+                        onclick="fecharModalIA()"
+                    >
+
+                        <i
+                            class="fa-solid fa-power-off"
+                        ></i>
+
+                    </button>
+
+                </header>
+
+
+                <div
+                    class="ia-chat-window"
+                    id="iaChatBox"
+                >
+
+                    <div
+                        class="ia-msg bot fade-up"
+                    >
+
+                        <div
+                            class="msg-avatar cyber-avatar"
+                        >
+
+                            <i
+                                class="fa-solid fa-robot"
+                            ></i>
+
+                        </div>
+
+
+                        <div
+                            class="msg-content cyber-msg"
+                        >
+
+                            <h4>
+                                Terminal S.A.P.O
+                            </h4>
+
+
+                            <p>
+                                Sistemas agronômicos online.
+                                Consulte a telemetria atual
+                                ou faça sua pergunta sobre o solo.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <footer class="ia-footer">
+
+
+                    <button
+                        class="ia-btn-icon"
+                        onclick="limparMemoriaIA()"
+                    >
+
+                        <i
+                            class="fa-solid fa-eraser"
+                        ></i>
+
+                    </button>
+
+
+                    <div
+                        class="ia-input-wrapper cyber-input"
+                    >
+
+                        <textarea
+                            id="iaInputText"
+                            placeholder="Injetar comando cognitivo..."
+                            rows="1"
+                            oninput="autoResize(this)"
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        class="ia-btn-primary cyber-btn-send"
+                        id="iaSendBtn"
+                        onclick="enviarMensagemIA()"
+                    >
+
+                        <i
+                            class="fa-solid fa-paper-plane"
+                        ></i>
+
+                        Executar
+
+                    </button>
+
+                </footer>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         JAVASCRIPT
+         ====================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
