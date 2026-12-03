@@ -862,7 +862,7 @@ window.addEventListener(
 );
 
 const API_KEY_GROQ =
-    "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";
+    "";
 
 const INSTRUCAO_SISTEMA = `
 Você é uma IA integrada a um sistema de monitoramento do solo.
