@@ -188,9 +188,6 @@ monitoramento, indicadores de conexão, gráficos e cartões de telemetria.
   Condutividade elétrica   `ecRaw`         µS/cm
   pH do solo               `phSimulado`    pH
 
-**Importante:** o pH apresentado atualmente é simulado por software. Ele
-não representa uma medição realizada por um sensor físico de pH.
-
 ## Recursos do dashboard
 
 -   Visualização dos dados em cartões.
